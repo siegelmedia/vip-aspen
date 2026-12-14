@@ -4,10 +4,10 @@ import PageWrapper from "@/components/layout/PageWrapper";
 import PageHero from "@/components/layout/PageHero";
 import SectionHeader from "@/components/layout/SectionHeader";
 import Marquee from "@/components/site/Marquee";
+import MotionVideos from "@/components/site/MotionVideos";
 import HowItWorks from "@/components/blocks/HowItWorks";
 import BookingCTA from "@/components/blocks/BookingCTA";
 import { FaqSection, RelatedLinks } from "@/components/site/Shared";
-import InstagramEmbeds from "@/components/site/InstagramEmbeds";
 import { COMPANY } from "@/data/constants";
 import { absoluteUrl } from "@/lib/schema";
 import heroImage from "@/assets/hero-aspen-photographer.webp";
@@ -180,15 +180,23 @@ const marquee = [
  */
 const HERO_VIDEO = { src: "/video/aspen-street-style-reel.mp4", left: (642 / 1920) * 100, width: (636 / 1920) * 100 };
 
+/** Tatiana's Aspen street style clips (original files, silent), side by side under her bio. */
+const CLIPS = [
+  {
+    src: "/video/aspen-street-style-reel.mp4",
+    poster: "/video/aspen-street-style-reel-1-poster.webp",
+    label: "Aspen street style video by Tatiana Berting: fur coats and winter fashion on snowy downtown streets",
+  },
+  {
+    src: "/video/aspen-street-style-reel-2.mp4",
+    poster: "/video/aspen-street-style-reel-2-poster.webp",
+    label: "Aspen street style video by Tatiana Berting: shearling, wool coats and holiday lights downtown",
+  },
+];
+
 const PORTFOLIO = [
   { label: "Instagram", handle: "@berting_photography", url: "https://www.instagram.com/berting_photography/" },
   { label: "TikTok", handle: "@bertingmedia", url: "https://www.tiktok.com/@bertingmedia" },
-];
-
-/** Instagram reels shown on the page (Andrew 2026-12-13). Add a post: one line here. */
-const REELS = [
-  { url: "https://www.instagram.com/p/DS24_qyiTtA/", label: "What to wear in Aspen? Watch on Instagram" },
-  { url: "https://www.instagram.com/p/DTMdeyOjNS1/", label: "Aspen Holidays 2025/2026. Watch on Instagram" },
 ];
 
 const locations = [
@@ -486,11 +494,11 @@ const AspenPhotographerPage = () => (
       </div>
     </section>
 
-    {/* Reels: Tatiana's own Aspen videos, as official Instagram embeds */}
-    <section id="reels" className="sec sec--ink">
+    {/* In motion: Tatiana's own street style clips */}
+    <section id="in-motion" className="sec sec--ink">
       <div className="wrap">
         <SectionHeader eyebrow="Cinematic Video" heading="Aspen Street Style {{in Motion}}" />
-        <InstagramEmbeds posts={REELS} />
+        <MotionVideos clips={CLIPS} />
       </div>
     </section>
 
