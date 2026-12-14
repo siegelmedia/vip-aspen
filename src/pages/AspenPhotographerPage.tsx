@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import { Plane, Mountain, Wine, Sparkles, Camera, Film } from "lucide-react";
+import { Plane, Mountain, Wine, Sparkles, Camera, Film, Palette, ShieldCheck } from "lucide-react";
 import PageWrapper from "@/components/layout/PageWrapper";
 import PageHero from "@/components/layout/PageHero";
 import SectionHeader from "@/components/layout/SectionHeader";
+import Marquee from "@/components/site/Marquee";
 import HowItWorks from "@/components/blocks/HowItWorks";
 import BookingCTA from "@/components/blocks/BookingCTA";
 import { FaqSection, RelatedLinks } from "@/components/site/Shared";
 import InstagramEmbeds from "@/components/site/InstagramEmbeds";
 import { COMPANY } from "@/data/constants";
-import { TEL_HREF } from "@/data/site";
 import { absoluteUrl } from "@/lib/schema";
 import heroImage from "@/assets/hero-aspen-photographer.webp";
 import tatianaPhoto from "@/assets/photographer-tatiana-berting.webp";
@@ -19,7 +19,8 @@ import galleryLeopard from "@/assets/aspen-street-style-leopard-coat.webp";
 import galleryFriends from "@/assets/aspen-street-style-friends-downtown.webp";
 import galleryMenswear from "@/assets/aspen-street-style-menswear.webp";
 import galleryNight from "@/assets/aspen-editorial-night-flash.webp";
-import occasionsPhoto from "@/assets/aspen-street-style-grey-fox-fur-snow.webp";
+import galleryGreyFur from "@/assets/aspen-street-style-grey-fox-fur-snow.webp";
+import occasionsPhoto from "@/assets/aspen-ski-photoshoot-fur-hat.webp";
 import locationsPhoto from "@/assets/aspen-street-style-white-fur-red-coat.webp";
 import type { FAQ, SEOData } from "@/types";
 
@@ -128,86 +129,49 @@ const gallery = [
   { src: galleryFriends, alt: "Two friends in black fur coats and moon boots walking past Aspen boutiques, candid street style photo" },
   { src: galleryMenswear, alt: "Menswear street style in Aspen: grey blazer, camel knit and trousers on a downtown crosswalk" },
   { src: galleryNight, alt: "Night editorial photo in Aspen with flash: black cowboy hat, curly hair and black fur jacket" },
+  { src: galleryGreyFur, alt: "Woman in an oversized grey fox fur coat on a snowy Aspen street, editorial street style photo" },
 ];
 
 const occasions = [
-  {
-    icon: Plane,
-    title: "Arrivals",
-    description:
-      "Step off the jet or out of the car and into your first frame. Arrival coverage at the airport, your hotel or your residence sets the tone for the whole trip.",
-  },
-  {
-    icon: Camera,
-    title: "Street Style",
-    description:
-      "Candid, paparazzi-style fashion photography on Aspen's downtown streets and pedestrian malls, styled the way you would see it from Fashion Week.",
-  },
-  {
-    icon: Mountain,
-    title: "Ski Days",
-    description:
-      "On-mountain style, gondola mornings and the walk to the lift, photographed with the Elk Mountains behind you rather than a phone at arm's length.",
-  },
-  {
-    icon: Wine,
-    title: "Après-Ski & Fine Dining",
-    description:
-      "The golden hour drink, the table, the toast. Discreet coverage that captures the evening without interrupting it.",
-  },
-  {
-    icon: Sparkles,
-    title: "Celebrations & Events",
-    description:
-      "Birthdays, proposals, anniversaries, holiday parties and private events, from the getting-ready shots to the last dance.",
-  },
-  {
-    icon: Film,
-    title: "Video for Social",
-    description:
-      "Every package includes cinematic video, edited as reels you can post, so your Aspen trip lives on your feed the way it felt in person.",
-  },
+  { icon: Plane, title: "Arrivals", description: "Off the jet or out of the car and straight into your first frame." },
+  { icon: Camera, title: "Street Style", description: "Candid, paparazzi-style fashion on Aspen's downtown streets." },
+  { icon: Mountain, title: "Ski Days", description: "Gondola mornings and on-mountain style, with the Elk Mountains behind you." },
+  { icon: Wine, title: "Après-Ski & Dining", description: "The golden-hour drink, the table, the toast, shot discreetly." },
+  { icon: Sparkles, title: "Celebrations", description: "Birthdays, proposals, anniversaries and private events." },
+  { icon: Film, title: "Video for Social", description: "Cinematic vertical reels, ready for Instagram and TikTok." },
 ];
 
 const steps = [
-  {
-    step: 1,
-    title: "Inquire",
-    description: "Call, text or email with your dates, the package you have in mind and who will be in the shoot.",
-  },
-  {
-    step: 2,
-    title: "Plan the Story",
-    description:
-      "Tatiana plans looks, locations and timing around your itinerary, light and the Aspen weather, so the day runs smoothly.",
-  },
-  {
-    step: 3,
-    title: "The Shoot",
-    description:
-      "Creative direction and posing guidance throughout, so you never wonder what to do with your hands. Full-day clients ride in a black car between locations.",
-  },
-  {
-    step: 4,
-    title: "Your Gallery in 48 Hours",
-    description:
-      "Your edited, color-graded photo gallery and cinematic video arrive within 48 hours, ready for Instagram and TikTok. Express delivery is available on request.",
-  },
+  { step: 1, title: "Inquire", description: "Share your dates, package and who is in the shoot." },
+  { step: 2, title: "Plan", description: "Looks, locations and timing built around your itinerary." },
+  { step: 3, title: "Shoot", description: "Guided posing and direction, so every frame feels natural." },
+  { step: 4, title: "Receive", description: "Your edited gallery and video within 48 hours." },
 ];
 
 /** Included with every package (Tatiana's list, 2026-12-13). */
 const allPackages = [
-  { title: "Guided Shooting Experience", text: "Posing and direction from start to finish, so you look natural in every frame." },
-  { title: "High-End Editing", text: "Every image is professionally edited and color graded for an editorial finish." },
-  { title: "Social-Ready Content", text: "Photos and vertical video optimized for Instagram and TikTok, ready to post." },
-  { title: "Discreet Service", text: "Professional and private, for luxury clientele who value their privacy." },
+  { icon: Camera, title: "Guided posing & direction" },
+  { icon: Palette, title: "High-end editing & color grading" },
+  { icon: Film, title: "Instagram & TikTok-ready content" },
+  { icon: ShieldCheck, title: "Discreet, private service" },
 ];
 
-const delivery = [
-  { label: "Standard delivery", value: "Within 48 hours" },
-  { label: "Express delivery", value: "Available on request" },
-  { label: "To book", value: "50% deposit secures your date and time" },
-  { label: "Balance", value: "Due on the day of the shoot" },
+/** Booking terms, shown as one slim line under the packages. */
+const terms = [
+  "Delivered within 48 hours",
+  "Express delivery on request",
+  "50% deposit secures your date",
+  "Balance due on shoot day",
+];
+
+/** The strip under the header (the site-wide marquee, with this page's words). */
+const marquee = [
+  "Editorial Street Style",
+  "Photo & Cinematic Video",
+  "Delivered in 48 Hours",
+  "Arrivals · Ski Days · Après-Ski",
+  "New York Fashion Photographer",
+  "Aspen · Snowmass",
 ];
 
 const PORTFOLIO = [
@@ -364,7 +328,7 @@ const schema = {
       url: `${PAGE_URL}#gallery`,
       image: [
         ...gallery,
-        { src: occasionsPhoto, alt: "Grey fox fur coat on a snowy Aspen street, editorial street style photo" },
+        { src: occasionsPhoto, alt: "Aspen ski photoshoot: sequin gown, fur trapper hat and bamboo poles by the chairlift" },
         { src: locationsPhoto, alt: "White shearling coat and red wool coat on a downtown Aspen sidewalk, street style photo" },
       ].map((g) => ({
         "@type": "ImageObject",
@@ -401,7 +365,7 @@ const AspenPhotographerPage = () => (
         tagline: "Aspen Photographer",
         headline: "Aspen Street Style & {{Editorial Photoshoots}}",
         description:
-          "Private photo and video shoots with New York editorial fashion photographer Tatiana Berting. Magazine-worthy imagery of your arrival, ski days, après-ski and celebrations, shot discreetly in Aspen.",
+          "Private photo and video shoots with New York editorial fashion photographer Tatiana Berting, shot discreetly in Aspen.",
         bgImage: heroImage,
         ctaLabel: "View Packages",
         ctaLink: "#packages",
@@ -409,81 +373,68 @@ const AspenPhotographerPage = () => (
       crumbs={[{ name: "Home", href: "/" }, { name: "Aspen Photographer" }]}
       imagePosition="50% 0%"
     />
+    <Marquee items={marquee} label="Aspen photoshoots at a glance" />
 
-    {/* Intro + at a glance: answer-first copy for search and AI answer engines */}
-    <section className="sec overview">
-      <div className="wrap overview__grid">
-        <div className="overview__intro">
-          <p className="eyebrow">Private Photoshoots in Aspen</p>
-          <h2 className="h2">
-            Your Aspen Trip, <em>Shot Like a Magazine Cover</em>
-          </h2>
-          <div className="prose" style={{ marginTop: "1.25rem" }}>
-            <p className="lead" style={{ maxWidth: "62ch" }}>
-              VIP Aspen offers private photoshoots in Aspen, Colorado with Tatiana Berting, a New York editorial fashion
-              photographer. Sessions cover street style on the downtown streets, ski days, après-ski, private dinners,
-              arrivals and celebrations, with a professionally edited gallery and cinematic video in every package.
-              Packages start at {usd(packages[0].price)}.
-            </p>
-            <p style={{ color: "var(--muted)", marginTop: "1rem", maxWidth: "62ch" }}>
-              Aspen is one of the most photographed towns in the world, and its streets in winter look like a fashion
-              week of their own: fur and shearling, cowboy hats, moon boots and brick storefronts under the mountain.
-              Phone photos rarely do it justice. A dedicated photographer does, and so does doing it discreetly. Our
-              clients are used to privacy, so every shoot is planned around your comfort and your schedule, and the
-              Full-Day package pairs your photographer with a <Link to="/black-car-service">black car and chauffeur</Link>{" "}
-              so the day moves as smoothly as the rest of your stay.
-            </p>
-          </div>
+    {/* Intro: the homepage pattern, a display line beside one short paragraph and three facts */}
+    <section className="sec sec--intro">
+      <div className="wrap intro">
+        <div className="intro__disp">
+          <p className="disp">Shot Like a Magazine Cover</p>
         </div>
-        <aside className="glance" aria-labelledby="photo-glance-h">
-          <h2 id="photo-glance-h">At a Glance</h2>
-          <dl>
+        <div className="intro__text">
+          <h2 className="intro__h">Private Photoshoots in Aspen, Colorado</h2>
+          <p>
+            Street style, ski days, après-ski, arrivals and celebrations, photographed by New York editorial fashion
+            photographer Tatiana Berting. Every package includes guided posing, an edited gallery and cinematic video,
+            and the Full-Day package adds a <Link to="/black-car-service">black car and chauffeur</Link>.
+          </p>
+          <dl className="intro__facts">
             <div>
-              <dt>Photographer</dt>
-              <dd>Tatiana Berting, New York editorial fashion photographer</dd>
-            </div>
-            <div>
-              <dt>Packages</dt>
+              <dt className="vh">Packages from</dt>
               <dd>
-                {packages.map((p) => (
-                  <span key={p.id} style={{ display: "block" }}>
-                    {p.name}: {usd(p.price)}
-                  </span>
-                ))}
+                <b>{usd(packages[0].price)}</b>
+                <span>Packages from</span>
               </dd>
             </div>
             <div>
-              <dt>Every package includes</dt>
-              <dd>Posing and direction, high-end editing and color grading, and social-ready cinematic video</dd>
-            </div>
-            <div>
-              <dt>Delivery</dt>
-              <dd>Within 48 hours; express on request</dd>
-            </div>
-            <div>
-              <dt>Booking</dt>
-              <dd>50% deposit secures your date; balance due on shoot day</dd>
-            </div>
-            <div>
-              <dt>Where</dt>
-              <dd>Aspen, Snowmass and the Roaring Fork Valley</dd>
-            </div>
-            <div>
-              <dt>Book</dt>
+              <dt className="vh">Delivery</dt>
               <dd>
-                <a href={TEL_HREF}>{COMPANY.phoneDisplay}</a> or <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                <b>48 hrs</b>
+                <span>Gallery delivery</span>
+              </dd>
+            </div>
+            <div>
+              <dt className="vh">Included</dt>
+              <dd>
+                <b>Photo + Video</b>
+                <span>In every package</span>
               </dd>
             </div>
           </dl>
-          <a className="btn btn--brass" href="#booking">
-            <span>Book a Shoot</span>
-          </a>
-        </aside>
+        </div>
+      </div>
+    </section>
+
+    {/* Gallery */}
+    <section id="gallery" className="sec sec--paper">
+      <div className="wrap">
+        <SectionHeader
+          eyebrow="Portfolio"
+          heading="Aspen {{Street Style}}"
+          subtitle="Fur, shearling, cowboy hats and brick storefronts, photographed the way Fashion Week is."
+        />
+        <div className="pgal">
+          {gallery.map((g) => (
+            <figure key={g.src}>
+              <img src={g.src} alt={g.alt} width={900} height={1200} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
 
     {/* Photographer */}
-    <section id="photographer" className="sec sec--paper">
+    <section id="photographer" className="sec">
       <div className="wrap duo">
         <figure className="duo__img photog__img">
           <img
@@ -498,10 +449,9 @@ const AspenPhotographerPage = () => (
         <div className="duo__copy">
           <p className="eyebrow">The Photographer</p>
           <h2 className="h2">
-            Tatiana Berting, <em>Editorial Fashion Photographer</em>
+            Tatiana <em>Berting</em>
           </h2>
           <ul className="crew__creds photog__creds">
-            <li>New York</li>
             <li>Editorial fashion</li>
             <li>Lifestyle</li>
             <li>Fashion Week</li>
@@ -510,47 +460,21 @@ const AspenPhotographerPage = () => (
           </ul>
           <p>
             New York editorial fashion photographer Tatiana Berting brings the eye of Fashion Week and the red carpet to
-            Aspen. For VIP Aspen clients, she creates discreet, magazine-worthy photo and video coverage of arrivals, ski
-            days, après-ski, private dinners, and celebrations: effortless, elegant, and unmistakably iconic.
+            Aspen: discreet, magazine-worthy photo and video of arrivals, ski days, après-ski, private dinners and
+            celebrations.
           </p>
           <p>
-            Tatiana specializes in high-end lifestyle photography and cinematic short-form video for private clients,
-            creators, and VIP guests. Her work focuses on elegant, effortless imagery with a natural, editorial feel,
-            made for Aspen moments, events, and luxury travel memories. She directs when you want direction, steps back
-            when the moment is better candid, and delivers content that is ready for Instagram and TikTok.
+            She specializes in high-end lifestyle photography and cinematic short-form video for private clients,
+            creators and VIP guests, with an elegant, effortless, editorial feel.
           </p>
-          <p className="photog__social">
-            See more of her work:{" "}
-            {PORTFOLIO.map((p, i) => (
-              <span key={p.url}>
-                {i > 0 && " · "}
-                <a href={p.url} target="_blank" rel="noopener noreferrer">
-                  {p.label} {p.handle}
-                </a>
-              </span>
+          <div className="photog__links">
+            {PORTFOLIO.map((p) => (
+              <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">
+                <span>{p.label}</span>
+                {p.handle}
+              </a>
             ))}
-          </p>
-          <a className="btn btn--dark" href="#packages">
-            <span>See the Packages</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    {/* Gallery */}
-    <section id="gallery" className="sec">
-      <div className="wrap">
-        <SectionHeader
-          eyebrow="Portfolio"
-          heading="Aspen {{Street Style}}"
-          subtitle="Downtown Aspen in winter: fur, shearling, cowboy hats and brick storefronts, photographed the way Fashion Week is."
-        />
-        <div className="pgal">
-          {gallery.map((g) => (
-            <figure key={g.src}>
-              <img src={g.src} alt={g.alt} width={900} height={1200} loading="lazy" decoding="async" />
-            </figure>
-          ))}
+          </div>
         </div>
       </div>
     </section>
@@ -558,28 +482,8 @@ const AspenPhotographerPage = () => (
     {/* Reels: Tatiana's own Aspen videos, as official Instagram embeds */}
     <section id="reels" className="sec sec--ink">
       <div className="wrap">
-        <div className="sec__head center">
-          <p className="eyebrow">Cinematic Video</p>
-          <h2 className="h2">
-            Aspen Street Style <em>in Motion</em>
-          </h2>
-          <p className="lead">
-            Every package includes cinematic short-form video. Here is Tatiana's recent Aspen work, as it appears on her
-            Instagram.
-          </p>
-        </div>
+        <SectionHeader eyebrow="Cinematic Video" heading="Aspen Street Style {{in Motion}}" />
         <InstagramEmbeds posts={REELS} />
-        <p className="igrid__more">
-          More on{" "}
-          {PORTFOLIO.map((p, i) => (
-            <span key={p.url}>
-              {i > 0 && " and "}
-              <a href={p.url} target="_blank" rel="noopener noreferrer">
-                {p.label} {p.handle}
-              </a>
-            </span>
-          ))}
-        </p>
       </div>
     </section>
 
@@ -589,7 +493,7 @@ const AspenPhotographerPage = () => (
         <SectionHeader
           eyebrow="Packages"
           heading="Aspen Photoshoot {{Packages}}"
-          subtitle="Three ways to work with Tatiana, from a single look to a full day of photo and video coverage."
+          subtitle="From a single look to a full day of photo and video coverage."
         />
         <div className="pkgs">
           {packages.map((p) => (
@@ -618,46 +522,34 @@ const AspenPhotographerPage = () => (
           ))}
         </div>
 
-        <div className="pkg-all">
-          <div>
-            <p className="eyebrow">Included With Every Package</p>
-            <ul className="pkg-all__list">
-              {allPackages.map((a) => (
-                <li key={a.title}>
-                  <b>{a.title}</b>
-                  <span>{a.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside className="glance" aria-labelledby="photo-terms-h">
-            <h2 id="photo-terms-h">Delivery & Booking</h2>
-            <dl>
-              {delivery.map((d) => (
-                <div key={d.label}>
-                  <dt>{d.label}</dt>
-                  <dd>{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        </div>
+        <ul className="incl" aria-label="Included with every package">
+          {allPackages.map((a) => {
+            const Icon = a.icon;
+            return (
+              <li key={a.title}>
+                <Icon aria-hidden="true" strokeWidth={1.5} />
+                <span>{a.title}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <ul className="terms" aria-label="Delivery and booking terms">
+          {terms.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
     </section>
 
     {/* What we photograph */}
     <section className="sec">
       <div className="wrap">
-        <SectionHeader
-          eyebrow="What We Photograph"
-          heading="Every Part of {{Your Aspen Story}}"
-          subtitle="From the moment you land to the last toast of the night."
-        />
+        <SectionHeader eyebrow="What We Photograph" heading="Every Part of {{Your Aspen Story}}" />
         <div className="occ">
           <figure className="occ__img">
             <img
               src={occasionsPhoto}
-              alt="Woman in an oversized grey fox fur coat on a snowy Aspen street, editorial street style photo"
+              alt="Aspen ski photoshoot: woman in a sequin gown and fur trapper hat on skis by the chairlift"
               width={900}
               height={1200}
               loading="lazy"
@@ -665,18 +557,18 @@ const AspenPhotographerPage = () => (
             />
           </figure>
           <div className="svc svc--2">
-          {occasions.map((o) => {
-            const Icon = o.icon;
-            return (
-              <div key={o.title} className="svc__card">
-                <span className="svc__icon">
-                  <Icon aria-hidden="true" strokeWidth={1.5} />
-                </span>
-                <h3>{o.title}</h3>
-                <p>{o.description}</p>
-              </div>
-            );
-          })}
+            {occasions.map((o) => {
+              const Icon = o.icon;
+              return (
+                <div key={o.title} className="svc__card">
+                  <span className="svc__icon">
+                    <Icon aria-hidden="true" strokeWidth={1.5} />
+                  </span>
+                  <h3>{o.title}</h3>
+                  <p>{o.description}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -707,12 +599,7 @@ const AspenPhotographerPage = () => (
           <h2 className="h2">
             The Best Photo Spots <em>in Aspen</em>
           </h2>
-          <p>
-            Aspen gives a photographer two looks in one town: the Victorian brick and holiday lights of downtown, and the
-            Elk Mountains a few minutes away. Tatiana chooses locations by the light and the story you want, and with
-            the Full-Day package your chauffeur moves you between them so no time is lost to parking or the cold.
-          </p>
-          <h3 className="photog__subh">Favorite Locations</h3>
+          <p>Victorian brick and holiday lights downtown, the Elk Mountains minutes away.</p>
           <ul className="ticks photog__spots">
             {locations.map((l) => (
               <li key={l}>{l}</li>
@@ -731,7 +618,7 @@ const AspenPhotographerPage = () => (
       variant="contact-only"
       serviceType="an Aspen photoshoot with Tatiana Berting"
       heading="Book Your {{Aspen Photoshoot}}"
-      subheading="Tell us your dates, the package you are considering and who will be in the shoot. We will confirm availability and plan the details with Tatiana. A 50% deposit secures your date; the balance is due on shoot day."
+      subheading="Tell us your dates and the package you have in mind. A 50% deposit secures your date."
     />
   </PageWrapper>
 );
