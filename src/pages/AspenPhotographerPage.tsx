@@ -5,10 +5,12 @@ import PageHero from "@/components/layout/PageHero";
 import SectionHeader from "@/components/layout/SectionHeader";
 import Marquee from "@/components/site/Marquee";
 import MotionVideos from "@/components/site/MotionVideos";
+import PhotoInquiry from "@/components/site/PhotoInquiry";
 import HowItWorks from "@/components/blocks/HowItWorks";
-import BookingCTA from "@/components/blocks/BookingCTA";
 import { FaqSection, RelatedLinks } from "@/components/site/Shared";
-import { COMPANY } from "@/data/constants";
+import { COMPANY, WHATSAPP_NUMBER } from "@/data/constants";
+import { TEL_HREF } from "@/data/site";
+import { Accent } from "@/components/site/Shared";
 import { absoluteUrl } from "@/lib/schema";
 import heroImage from "@/assets/hero-aspen-photographer.webp";
 import tatianaPhoto from "@/assets/photographer-tatiana-berting.webp";
@@ -627,13 +629,47 @@ const AspenPhotographerPage = () => (
 
     <RelatedLinks items={related} heading="Pair Your Shoot With" paper />
 
-    <BookingCTA
-      id="booking"
-      variant="contact-only"
-      serviceType="an Aspen photoshoot with Tatiana Berting"
-      heading="Book Your {{Aspen Photoshoot}}"
-      subheading="Tell us your dates and the package you have in mind. A 50% deposit secures your date."
-    />
+    {/* Booking: the inquiry form with Tatiana's live blackout dates, beside the direct lines */}
+    <section className="bookband" id="booking">
+      <div className="wrap bookband__grid">
+        <div className="bookband__copy">
+          <p className="eyebrow">Reserve</p>
+          <h2 className="h2">
+            <Accent text="Book Your {{Aspen Photoshoot}}" />
+          </h2>
+          <p className="lead">
+            Pick a day and a package and we will confirm with you directly. Greyed-out days on the calendar are already
+            booked. A 50% deposit secures your date; the balance is due on the day of the shoot.
+          </p>
+          <div className="reach reach--stack">
+            <a href={TEL_HREF}>
+              <b>Call or text</b>
+              <span>{COMPANY.phoneDisplay}</span>
+            </a>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello, I'm interested in an Aspen photoshoot with Tatiana Berting.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <b>WhatsApp</b>
+              <span>Message us</span>
+            </a>
+            <a href={`mailto:${COMPANY.email}`}>
+              <b>Email</b>
+              <span>{COMPANY.email}</span>
+            </a>
+          </div>
+        </div>
+        <div className="inq">
+          <PhotoInquiry
+            packages={[
+              ...packages.map((p) => ({ id: p.id, name: p.name, detail: `${p.tag} · ${usd(p.price)}` })),
+              { id: "unsure", name: "Not sure yet", detail: "Help me choose" },
+            ]}
+          />
+        </div>
+      </div>
+    </section>
   </PageWrapper>
 );
 

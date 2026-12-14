@@ -1,11 +1,17 @@
 {
   // Cloudflare Workers Static Assets config for the vip-aspen site deploy.
   // Build emits HTML for each route plus a real missing-page response.
+  // Only /api/* runs the Worker script (worker/index.js: photoshoot calendar
+  // and inquiry email); every other request is a static file from ./dist.
   "name": "vip-aspen",
   "compatibility_date": "2026-06-08",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
-  }
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
 }

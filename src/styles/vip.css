@@ -259,3 +259,50 @@ a.svc__card:hover .svc__icon{border-color:rgba(255,255,255,.3);color:var(--gold-
 /* Photographer page intro: a little tighter than the homepage's. */
 .sec--intro-tight{padding:clamp(2rem,3.4vw,3rem) 0}
 @media (max-width:899px){.sec--intro-tight .intro__disp{min-height:190px}}
+
+/* Photoshoot inquiry form (photographer page) with the blackout calendar. */
+.reach--stack{grid-template-columns:1fr!important}
+.pinq{display:grid;gap:1.4rem}
+.pinq__set{border:0;margin:0;padding:0;min-width:0}
+.pinq__set legend{padding:0;margin-bottom:.7rem;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.pcal{border:1px solid var(--line);padding:.75rem .75rem .6rem}
+.pcal--wait{min-height:318px;background:linear-gradient(#f6f4f0,#f6f4f0) padding-box}
+.pcal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.pcal__head p{margin:0;font-family:var(--serif);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}
+.pcal__head button{width:36px;height:36px;border:1px solid var(--line);background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--text)}
+.pcal__head button:disabled{opacity:.3;cursor:default}
+.pcal__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.pcal__dow{font-size:.66rem;font-weight:600;letter-spacing:.08em;text-align:center;color:var(--muted);padding:.3rem 0}
+.pcal__day{aspect-ratio:1;min-height:34px;border:1px solid transparent;background:#fff;font:inherit;font-size:.9rem;cursor:pointer;color:var(--text);transition:background .15s,border-color .15s}
+.pcal__day:hover:not(:disabled){border-color:var(--gold-deep)}
+.pcal__day:disabled{color:#c4c0b8;cursor:default}
+.pcal__day.is-blocked{background:repeating-linear-gradient(135deg,#efece6 0 4px,#e4e0d8 4px 8px);color:#a9a49a;text-decoration:line-through}
+.pcal__day.is-today{font-weight:700}
+.pcal__day.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pcal__key{display:flex;align-items:center;gap:.45rem;margin:.55rem 0 0;font-size:.74rem;color:var(--muted)}
+.pcal__sw{width:14px;height:14px;background:repeating-linear-gradient(135deg,#efece6 0 3px,#e4e0d8 3px 6px);border:1px solid var(--line)}
+.pinq__chosen{margin:.6rem 0 .2rem;font-weight:600;font-size:.92rem}
+.pinq__check{display:flex;align-items:center;gap:.5rem;font-size:.88rem;cursor:pointer}
+.pinq__pkgs{display:grid;gap:.5rem}
+@media (min-width:520px){.pinq__pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pinq__pkg{position:relative;display:grid;gap:.15rem;padding:.75rem .9rem;border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+.pinq__pkg input{position:absolute;opacity:0;pointer-events:none}
+.pinq__pkg b{font-size:.9rem;font-weight:600}
+.pinq__pkg span{font-size:.78rem;color:var(--muted)}
+.pinq__pkg.is-on{border-color:var(--ink);background:#f6f4f0;box-shadow:inset 3px 0 0 var(--gold)}
+.pinq__pkg:has(input:focus-visible){outline:2px solid var(--gold-deep);outline-offset:2px}
+.pinq__fields{display:grid;gap:.75rem}
+@media (min-width:520px){.pinq__fields{grid-template-columns:repeat(2,minmax(0,1fr))}.pinq__f--wide{grid-column:1/-1}}
+.pinq__f{display:grid;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--muted)}
+.pinq__f input,.pinq__f textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--line);background:#fff;font:inherit;font-size:1rem;color:var(--text);border-radius:0}
+.pinq__f input:focus,.pinq__f textarea:focus{outline:none;border-color:var(--ink)}
+.pinq__trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pinq__err{margin:0;color:#a3312a;font-size:.9rem;font-weight:600}
+.pinq__go{width:100%;justify-content:center}
+.pinq__fine{margin:-.6rem 0 0;font-size:.76rem;color:var(--muted);text-align:center}
+.pinq__fail p{margin:0 0 .75rem;font-size:.92rem}
+.pinq__alt{display:grid;gap:.5rem}
+@media (min-width:520px){.pinq__alt{grid-template-columns:1fr 1fr}}
+.pinq__alt .btn{justify-content:center}
+.pinq--done{padding:1rem 0;text-align:center}
+.pinq--done .h3{margin:.3rem 0 .8rem}

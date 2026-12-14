@@ -30,3 +30,6 @@ dist-ssr
 # The site uses the optimized WebP versions committed under src/assets/.
 /generated-images-source/
 /public/generated-image-approvals/
+
+# Local Worker secrets (wrangler dev)
+.dev.vars*
