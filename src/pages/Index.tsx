@@ -6,6 +6,7 @@ import { CtaRound, FaqSection, GuideCards } from "@/components/site/Shared";
 import VideoHero from "@/components/home/VideoHero";
 import FleetShowcase from "@/components/home/FleetShowcase";
 import WhereWeDrive from "@/components/home/WhereWeDrive";
+import PhotoBanner from "@/components/home/PhotoBanner";
 import { AboutBand, Chauffeurs, Intro, SeoBlock, ServiceTiles, Standards, WhatToExpect } from "@/components/home/Sections";
 import { homeFaqs } from "@/components/HomeFAQ";
 import { guideSummaries } from "@/data/guides";
@@ -33,6 +34,7 @@ const Index = () => {
         <Marquee />
         <Intro />
         <ServiceTiles />
+        <PhotoBanner />
         <Standards />
         <FleetShowcase />
         <WhatToExpect />

@@ -218,3 +218,16 @@ a.svc__card:hover .svc__icon{border-color:rgba(255,255,255,.3);color:var(--gold-
 .photog__subh{margin-top:1.75rem;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
 .photog__spots{margin-top:.75rem}
 @media (min-width:700px){.photog__spots{grid-template-columns:1fr 1fr;column-gap:1.5rem}}
+
+/* Homepage photoshoot banner (2026-12-13): a slim band linking to /aspen-photographer. */
+.pband{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pband__in{display:grid;gap:1.1rem;padding-block:clamp(1.5rem,3vw,2rem);align-items:center}
+@media (min-width:900px){.pband__in{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(1.5rem,3vw,2.75rem)}}
+.pband__thumbs{display:flex;gap:.35rem;line-height:0}
+.pband__thumbs img{width:clamp(64px,7vw,86px);aspect-ratio:3/4;height:auto;object-fit:cover;background:var(--coal)}
+.pband__tag{margin:0 0 .35rem;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.pband__h{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.1}
+.pband__h em{font-style:normal;color:var(--gold-deep)}
+.pband__sub{margin-top:.4rem;color:var(--muted);font-size:.93rem;max-width:62ch}
+.pband__btn{justify-self:start}
+@media (max-width:899px){.pband__thumbs img{width:72px}}
