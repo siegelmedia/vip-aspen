@@ -67,6 +67,7 @@ export const moreServices: NavLinkItem[] = [
   { label: "Security Drivers", href: "/security-driver" },
   { label: "VIP Membership", href: "/membership" },
   { label: "Rates & Pricing", href: "/rates" },
+  { label: "Aspen Photoshoots", href: "/aspen-photographer" },
 ];
 
 export const transferGroups: { heading: string; links: NavLinkItem[] }[] = [
@@ -169,6 +170,7 @@ export const footerColumns: { title: string; links: NavLinkItem[] }[] = [
       { label: "Executive Sprinter", href: "/executive-sprinter" },
       { label: "Security Drivers", href: "/security-driver" },
       { label: "Executive Protection", href: "/executive-protection" },
+      { label: "Aspen Photographer", href: "/aspen-photographer" },
       { label: "VIP Membership", href: "/membership" },
       { label: "About VIP Aspen", href: "/about" },
       { label: "Contact", href: "/contact" },

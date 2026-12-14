@@ -106,9 +106,11 @@ for (const folder of ['services', 'vehicles', 'airports', 'guides']) {
     if (registered.has(name)) visit(await source(file), collect(file, SECTIONS[folder]));
   }
 }
-for (const name of ['Index', 'AboutPage', 'ContactPage', 'MembershipPage', 'GuidesIndex', 'NotFound']) {
+// Custom pages: company pages, plus services that need their own layout.
+const PAGE_SECTIONS = { AspenPhotographerPage: 'Services' };
+for (const name of ['Index', 'AboutPage', 'ContactPage', 'MembershipPage', 'AspenPhotographerPage', 'GuidesIndex', 'NotFound']) {
   const file = `src/pages/${name}.tsx`;
-  const visitor = collect(file, 'Company');
+  const visitor = collect(file, PAGE_SECTIONS[name] ?? 'Company');
   visit(await source(file), visitor);
   for (const page of pages.values()) if (page.file === file) page.hero = visitor.hero;
 }
@@ -209,6 +211,7 @@ const header = [
   '- Airport transfers are flat-rate: Aspen ASE (3 miles, ~5-10 min to downtown), Eagle EGE (~70 miles, ~90 min), Rifle RIL (~60 miles, ~75 min), Denver DEN (~225 miles, ~3.5 hours).',
   '- Flight tracking and luggage handling on every airport pickup. Ski equipment travels in the Escalade or Sprinter; the Rolls-Royce Cullinan does not carry ski equipment. Dispatch staffed 24/7.',
   '- At Aspen airport (ASE), drivers meet passengers in the Ground Transportation Circle outside baggage claim; private jet arrivals are met at the FBO.',
+  '- Photography: private Aspen photo and video shoots with New York editorial fashion photographer Tatiana Berting (street style, ski and apres-ski, arrivals, dinners, celebrations). Express Photoshoot (1 hour) $1,250, Editorial Experience (2 hours) $3,000, VIP Full-Day Coverage $7,500 with complimentary black car service. Photos and vertical video delivered within 48 hours (express on request); 50% deposit to book, balance on shoot day. Portfolio: Instagram @berting_photography, TikTok @bertingmedia. Details: https://www.vipaspen.com/aspen-photographer',
   '- Memberships: Silver $1,000/mo, Gold $2,500/mo, Black $6,000/mo, including airport transfers, hourly service and a personal concierge.',
   '',
 ];

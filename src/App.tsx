@@ -42,6 +42,7 @@ const MembershipPage = lazyRoute("membership", () => import("./pages/MembershipP
 const SummitBlackCar = lazyRoute("summit-blackcar", () => import("./pages/SummitBlackCar"));
 const SummitBlackCarDriver = lazyRoute("summit-blackcar-driver", () => import("./pages/SummitBlackCarDriver"));
 const GuidesIndex = lazyRoute("guides", () => import("./pages/GuidesIndex"));
+const AspenPhotographerPage = lazyRoute("aspen-photographer", () => import("./pages/AspenPhotographerPage"));
 const NotFound = lazyRoute("not-found", () => import("./pages/NotFound"));
 
 /**
@@ -149,6 +150,7 @@ export const AppRoutes = ({ hydrating = false }: { hydrating?: boolean }) => (
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/membership" element={<MembershipPage />} />
+          <Route path="/aspen-photographer" element={<AspenPhotographerPage />} />
 
           {/* Retired services — client-side redirects so old links and stale
               search results land somewhere useful instead of a 404. The

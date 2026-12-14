@@ -170,3 +170,51 @@ a.svc__card:hover .svc__icon{border-color:rgba(255,255,255,.3);color:var(--gold-
 
 /* About page: one leadership card, centred (Andrew 2026-11-24: only the founder is shown). */
 .crew--1{grid-template-columns:minmax(0,430px);justify-content:center}
+
+/* Aspen photographer page (2026-12-13): portrait gallery, priced package cards, photographer portrait. */
+.photog__img{aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center}
+.photog__creds{margin:1rem 0 .25rem}
+.pgal{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.pgal{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pgal figure{aspect-ratio:3/4;overflow:hidden;background:var(--coal);margin:0}
+.pgal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pgal figure:hover img{transform:scale(1.04)}
+.pgal figure:first-child{grid-column:span 2;grid-row:span 2}   /* 7 photos: one 2x2 lead + 6 fill 2 or 5 columns exactly */
+.pkgs{display:grid;gap:1rem;margin-top:2.5rem}
+@media (min-width:1000px){.pkgs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.pkg{display:flex;flex-direction:column;gap:.85rem;padding:clamp(1.5rem,3vw,2.25rem);background:#fff;border:1px solid var(--line);scroll-margin-top:calc(var(--hdr) + 1rem)}
+.pkg.is-featured{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
+.pkg__flag{margin:0;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.pkg__name{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.12}
+.pkg__price{font-family:var(--serif);font-size:clamp(2.2rem,3.4vw,2.8rem);line-height:1;color:var(--gold-deep)}
+.pkg.is-featured .pkg__price{color:var(--gold-light)}
+.pkg__sum{color:var(--muted);font-size:.94rem}
+.pkg.is-featured .pkg__sum,.pkg.is-featured .svc__list{color:#d6d6d9}
+.pkg.is-featured .svc__list li::before{background:var(--gold-light)}
+.pkg__list{align-content:start;margin-bottom:.5rem}
+.pkg .btn{align-self:flex-start;margin-top:auto}
+.pkg__name small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.16em;color:var(--muted);margin-top:.4rem}
+.pkg.is-featured .pkg__name small{color:var(--mute-d)}
+.pkg__ideal{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.85rem;margin-bottom:.5rem}
+.pkg__ideal b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.2rem}
+.pkg.is-featured .pkg__ideal{color:#d6d6d9;border-color:var(--line-d)}
+.pkg.is-featured .pkg__ideal b{color:var(--gold-light)}
+.pkg-all{display:grid;gap:2rem;margin-top:3rem}
+@media (min-width:1000px){.pkg-all{grid-template-columns:1.3fr .7fr;gap:clamp(2.5rem,5vw,4.5rem);align-items:start}}
+.pkg-all__list{display:grid;gap:1rem;margin-top:.25rem}
+@media (min-width:700px){.pkg-all__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pkg-all__list li{padding:1.1rem 1.25rem;background:#fff;border:1px solid var(--line)}
+.pkg-all__list b{display:block;font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:1.15rem;margin-bottom:.3rem}
+.pkg-all__list span{color:var(--muted);font-size:.92rem}
+.photog__social{font-size:.92rem}
+.photog__social a{color:var(--gold-deep);font-weight:600}
+/* photographer page: a portrait beside the occasion cards, and in the locations section */
+.occ{display:grid;gap:1rem;margin-top:2.5rem}
+@media (min-width:1000px){.occ{grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);align-items:stretch}}
+.occ__img{margin:0;overflow:hidden;background:var(--coal);aspect-ratio:4/5}
+@media (min-width:1000px){.occ__img{aspect-ratio:auto;position:relative;min-height:100%}.occ__img img{position:absolute;inset:0}}
+.occ__img img{width:100%;height:100%;object-fit:cover}
+.occ .svc{margin-top:0}
+.photog__subh{margin-top:1.75rem;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.photog__spots{margin-top:.75rem}
+@media (min-width:700px){.photog__spots{grid-template-columns:1fr 1fr;column-gap:1.5rem}}

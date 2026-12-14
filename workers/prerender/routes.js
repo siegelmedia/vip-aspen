@@ -7,6 +7,7 @@ export const PAGE_PATHS = new Set([
   "/aspen-corporate-transportation",
   "/aspen-food-and-wine-transportation",
   "/aspen-new-years-eve-transportation",
+  "/aspen-photographer",
   "/aspen-private-jet-transfer",
   "/aspen-wedding-transportation",
   "/beaver-creek-to-aspen-car-service",

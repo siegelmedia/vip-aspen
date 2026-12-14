@@ -41,6 +41,7 @@ const sourcesFor = new Map([
   ["about", ["src/pages/AboutPage.tsx"]],
   ["contact", ["src/pages/ContactPage.tsx"]],
   ["membership", ["src/pages/MembershipPage.tsx"]],
+  ["aspen-photographer", ["src/pages/AspenPhotographerPage.tsx"]],
   ["guides", ["src/pages/GuidesIndex.tsx", "src/data/guides/index.ts"]],
 ]);
 for (const folder of ["services", "vehicles", "airports", "guides"]) {
@@ -77,7 +78,7 @@ function lastmodFor(path) {
 }
 
 // Routes defined directly in App.tsx rather than generated from data.
-const staticRoutes = ["", "about", "contact", "membership", "guides"];
+const staticRoutes = ["", "about", "contact", "membership", "aspen-photographer", "guides"];
 
 /** Priority tiers — homepage first, then money pages, then supporting content. */
 const priorityFor = (path) => {
