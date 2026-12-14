@@ -207,7 +207,6 @@ const locations = [
   "Your hotel, chalet or private residence",
   "Private jet arrivals and the black car itself",
   "Restaurants, après-ski terraces and private events",
-  "Maroon Bells and the Roaring Fork Valley (seasonal access)",
 ];
 
 const faqs: FAQ[] = [
@@ -244,7 +243,7 @@ const faqs: FAQ[] = [
   {
     question: "Where are the best places for a photoshoot in Aspen?",
     answer:
-      "Favorite Aspen photo locations include the downtown streets and pedestrian malls, historic Main Street by the Hotel Jerome, the Aspen Mountain gondola plaza, Aspen Highlands, Buttermilk and Snowmass, your hotel or residence, and private jet arrivals. Maroon Bells and the high valleys are spectacular but access is seasonal, so we plan those around road and weather conditions.",
+      "Favorite Aspen photo locations include the downtown streets and pedestrian malls, historic Main Street by the Hotel Jerome, the Aspen Mountain gondola plaza, Aspen Highlands, Buttermilk and Snowmass, your hotel or residence, and private jet arrivals.",
   },
   {
     question: "Is video included?",
@@ -391,7 +390,7 @@ const AspenPhotographerPage = () => (
     <Marquee items={marquee} label="Aspen photoshoots at a glance" />
 
     {/* Intro: the homepage pattern, a display line beside one short paragraph and three facts */}
-    <section className="sec sec--intro">
+    <section className="sec sec--intro sec--intro-tight">
       <div className="wrap intro">
         <div className="intro__disp">
           <p className="disp">Shot Like a Magazine Cover</p>
