@@ -245,3 +245,14 @@ a.svc__card:hover .svc__icon{border-color:rgba(255,255,255,.3);color:var(--gold-
 .terms li{display:flex;align-items:center;gap:.6rem}
 .terms li+li::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
 @media (max-width:699px){.terms{flex-direction:column;align-items:center}.terms li+li::before{display:none}}
+
+/* Page header video over one triptych panel (photographer page). The box mirrors the 16:9 photo
+   under it: cover-sized from the media box (container units) and pinned top-centre. */
+.phero__media:has(.phero__vbox){container-type:size}
+.phero__vbox{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9}
+.phero__vbox video{position:absolute;top:0;left:var(--l);width:var(--w);height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+@media (max-width:759px){   /* phones: the video fills the whole header, no slivers of the side photos */
+  .phero__vbox{left:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
+  .phero__vbox video{left:0;width:100%}
+}
+.phero__vbox video.is-ready{opacity:1}

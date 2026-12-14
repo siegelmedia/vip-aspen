@@ -174,6 +174,12 @@ const marquee = [
   "Aspen · Snowmass",
 ];
 
+/**
+ * Header video over the middle panel of the triptych (Tatiana's Aspen street style reel,
+ * muted). left/width match the panel in the scratchpad hero script: 1920 wide, 6 px gaps.
+ */
+const HERO_VIDEO = { src: "/video/aspen-street-style-reel.mp4", left: (642 / 1920) * 100, width: (636 / 1920) * 100 };
+
 const PORTFOLIO = [
   { label: "Instagram", handle: "@berting_photography", url: "https://www.instagram.com/berting_photography/" },
   { label: "TikTok", handle: "@bertingmedia", url: "https://www.tiktok.com/@bertingmedia" },
@@ -372,6 +378,7 @@ const AspenPhotographerPage = () => (
       }}
       crumbs={[{ name: "Home", href: "/" }, { name: "Aspen Photographer" }]}
       imagePosition="50% 0%"
+      video={HERO_VIDEO}
     />
     <Marquee items={marquee} label="Aspen photoshoots at a glance" />
 

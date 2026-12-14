@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { COMPANY } from "@/data/constants";
 import { TEL_HREF } from "@/data/site";
@@ -24,7 +24,62 @@ interface PageHeroProps {
   cta?: boolean;
   /** CSS object-position for the photo when the default centre crop cuts off faces, e.g. "50% 0%". */
   imagePosition?: string;
+  /**
+   * A muted, looping video laid over one panel of a 16:9 photo triptych. left and width are
+   * percentages of the photo's width. Needs imagePosition "50% 0%" so the panel stays put.
+   */
+  video?: { src: string; left: number; width: number };
 }
+
+/**
+ * The video layer: a 16:9 box sized and placed exactly like the photo under it
+ * (object-fit cover, top-centre), with the video over one panel. It starts after
+ * the page has loaded and is skipped for reduced motion or data saving, so the
+ * photo panel under it shows instead. Fades in once it is actually playing.
+ */
+const PanelVideo = ({ src, left, width }: NonNullable<PageHeroProps["video"]>) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (reduced || conn?.saveData || /2g|3g/.test(conn?.effectiveType || "")) return;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      el.muted = true;
+      el.src = src;
+      el.addEventListener("playing", () => setReady(true), { once: true });
+      el.play().catch(() => {});
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
+    const timer = setTimeout(start, 2500);
+    return () => {
+      window.removeEventListener("load", start);
+      clearTimeout(timer);
+    };
+  }, [src]);
+
+  return (
+    <div className="phero__vbox" aria-hidden="true">
+      <video
+        ref={ref}
+        className={ready ? "is-ready" : undefined}
+        style={{ "--l": `${left}%`, "--w": `${width}%` } as CSSProperties}
+        muted
+        loop
+        playsInline
+        preload="none"
+        tabIndex={-1}
+      />
+    </div>
+  );
+};
 
 /**
  * Interior page header, as on summitblackcar.com: the photo fills the width,
@@ -35,7 +90,7 @@ interface PageHeroProps {
  *
  * The words inside {{ }} in a headline take the gold accent.
  */
-const PageHero = ({ data, crumbs, article = false, side, cta = true, imagePosition }: PageHeroProps) => {
+const PageHero = ({ data, crumbs, article = false, side, cta = true, imagePosition, video }: PageHeroProps) => {
   const image = data.bgImage || data.image || fallbackImage;
   const trail: Crumb[] = crumbs || [{ name: "Home", href: "/" }, { name: data.tagline }];
   const primary = { label: data.ctaLabel || "Instant Quote", href: data.ctaLink || "#booking" };
@@ -53,6 +108,7 @@ const PageHero = ({ data, crumbs, article = false, side, cta = true, imagePositi
           style={imagePosition ? { objectPosition: imagePosition } : undefined}
           {...{ fetchpriority: "high" }}
         />
+        {video && <PanelVideo {...video} />}
       </div>
       <div className="wrap phero__in">
         {trail.length > 1 && (
