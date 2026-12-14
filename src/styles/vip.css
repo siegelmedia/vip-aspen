@@ -231,3 +231,13 @@ a.svc__card:hover .svc__icon{border-color:rgba(255,255,255,.3);color:var(--gold-
 .pband__sub{margin-top:.4rem;color:var(--muted);font-size:.93rem;max-width:62ch}
 .pband__btn{justify-self:start}
 @media (max-width:899px){.pband__thumbs img{width:72px}}
+
+/* Photographer page: Instagram reel embeds (official embed.js), two across from 760 px. */
+.igrid{display:grid;gap:1.5rem;justify-content:center;grid-template-columns:minmax(0,420px)}
+@media (min-width:760px){.igrid{grid-template-columns:repeat(2,minmax(0,400px))}}
+.igrid__item{min-width:0}
+.igrid__item .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important;max-width:400px!important}
+.igrid__item blockquote.instagram-media{display:grid;place-content:center;min-height:200px;background:var(--graphite);border:1px solid var(--line-d)}
+.igrid__item blockquote a{color:#fff;font-size:.9rem;padding:1.5rem;text-align:center}
+.igrid__more{margin-top:1.75rem;text-align:center;color:var(--mute-d);font-size:.92rem}
+.igrid__more a{color:var(--gold-light);font-weight:600}

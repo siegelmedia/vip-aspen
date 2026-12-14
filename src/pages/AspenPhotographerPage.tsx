@@ -6,6 +6,7 @@ import SectionHeader from "@/components/layout/SectionHeader";
 import HowItWorks from "@/components/blocks/HowItWorks";
 import BookingCTA from "@/components/blocks/BookingCTA";
 import { FaqSection, RelatedLinks } from "@/components/site/Shared";
+import InstagramEmbeds from "@/components/site/InstagramEmbeds";
 import { COMPANY } from "@/data/constants";
 import { TEL_HREF } from "@/data/site";
 import { absoluteUrl } from "@/lib/schema";
@@ -214,6 +215,12 @@ const PORTFOLIO = [
   { label: "TikTok", handle: "@bertingmedia", url: "https://www.tiktok.com/@bertingmedia" },
 ];
 
+/** Instagram reels shown on the page (Andrew 2026-12-13). Add a post: one line here. */
+const REELS = [
+  { url: "https://www.instagram.com/p/DS24_qyiTtA/", label: "What to wear in Aspen? Watch on Instagram" },
+  { url: "https://www.instagram.com/p/DTMdeyOjNS1/", label: "Aspen Holidays 2025/2026. Watch on Instagram" },
+];
+
 const locations = [
   "Downtown Aspen streets and the pedestrian malls",
   "Historic Main Street and the Hotel Jerome",
@@ -400,6 +407,7 @@ const AspenPhotographerPage = () => (
         ctaLink: "#packages",
       }}
       crumbs={[{ name: "Home", href: "/" }, { name: "Aspen Photographer" }]}
+      imagePosition="50% 0%"
     />
 
     {/* Intro + at a glance: answer-first copy for search and AI answer engines */}
@@ -544,6 +552,34 @@ const AspenPhotographerPage = () => (
             </figure>
           ))}
         </div>
+      </div>
+    </section>
+
+    {/* Reels: Tatiana's own Aspen videos, as official Instagram embeds */}
+    <section id="reels" className="sec sec--ink">
+      <div className="wrap">
+        <div className="sec__head center">
+          <p className="eyebrow">Cinematic Video</p>
+          <h2 className="h2">
+            Aspen Street Style <em>in Motion</em>
+          </h2>
+          <p className="lead">
+            Every package includes cinematic short-form video. Here is Tatiana's recent Aspen work, as it appears on her
+            Instagram.
+          </p>
+        </div>
+        <InstagramEmbeds posts={REELS} />
+        <p className="igrid__more">
+          More on{" "}
+          {PORTFOLIO.map((p, i) => (
+            <span key={p.url}>
+              {i > 0 && " and "}
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                {p.label} {p.handle}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
     </section>
 

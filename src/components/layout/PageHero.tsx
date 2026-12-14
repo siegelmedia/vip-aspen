@@ -22,6 +22,8 @@ interface PageHeroProps {
   side?: ReactNode;
   /** False hides the two buttons. */
   cta?: boolean;
+  /** CSS object-position for the photo when the default centre crop cuts off faces, e.g. "50% 0%". */
+  imagePosition?: string;
 }
 
 /**
@@ -33,7 +35,7 @@ interface PageHeroProps {
  *
  * The words inside {{ }} in a headline take the gold accent.
  */
-const PageHero = ({ data, crumbs, article = false, side, cta = true }: PageHeroProps) => {
+const PageHero = ({ data, crumbs, article = false, side, cta = true, imagePosition }: PageHeroProps) => {
   const image = data.bgImage || data.image || fallbackImage;
   const trail: Crumb[] = crumbs || [{ name: "Home", href: "/" }, { name: data.tagline }];
   const primary = { label: data.ctaLabel || "Instant Quote", href: data.ctaLink || "#booking" };
@@ -44,7 +46,13 @@ const PageHero = ({ data, crumbs, article = false, side, cta = true }: PageHeroP
   return (
     <section className={`phero${article ? " phero--article" : ""}`}>
       <div className="phero__media">
-        <img src={image} alt={plain(data.headline)} decoding="async" {...{ fetchpriority: "high" }} />
+        <img
+          src={image}
+          alt={plain(data.headline)}
+          decoding="async"
+          style={imagePosition ? { objectPosition: imagePosition } : undefined}
+          {...{ fetchpriority: "high" }}
+        />
       </div>
       <div className="wrap phero__in">
         {trail.length > 1 && (
