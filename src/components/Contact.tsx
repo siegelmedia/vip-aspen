@@ -4,6 +4,8 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import HoneypotField from "@/components/HoneypotField";
+import { field, postInquiry } from "@/lib/inquiry";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -96,16 +98,14 @@ const Contact = () => {
                 setIsSubmitting(true);
                 const formData = new FormData(e.currentTarget);
                 try {
-                  const { data, error } = await supabase.functions.invoke("send-contact-inquiry", {
-                    body: {
-                      firstName: formData.get("firstName"),
-                      lastName: formData.get("lastName"),
-                      email: formData.get("email"),
-                      service: formData.get("service"),
-                      message: formData.get("message"),
-                    },
+                  await postInquiry("/api/contact-inquiry", {
+                    firstName: field(formData, "firstName"),
+                    lastName: field(formData, "lastName"),
+                    email: field(formData, "email"),
+                    service: field(formData, "service"),
+                    message: field(formData, "message"),
+                    company: field(formData, "company"),
                   });
-                  if (error) throw error;
                   toast({ title: "Inquiry sent", description: "We'll be in touch shortly." });
                   (e.target as HTMLFormElement).reset();
                 } catch (err) {
@@ -200,6 +200,8 @@ const Contact = () => {
                   placeholder="Tell us about your needs..."
                 />
               </div>
+
+              <HoneypotField />
 
               <Button variant="luxury" size="xl" className="w-full" type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Sending..." : "Send Inquiry"}

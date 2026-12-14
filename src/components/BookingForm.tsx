@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
 import FormErrorFallback from "@/components/FormErrorFallback";
+import HoneypotField from "@/components/HoneypotField";
+import { field, postInquiry } from "@/lib/inquiry";
 
 interface BookingFormProps {
   serviceType?: string;
@@ -44,12 +46,12 @@ const BookingForm = ({
         setIsSubmitting(true);
         const formData = new FormData(e.currentTarget);
 
-        const name = formData.get("name") as string;
-        const email = formData.get("email") as string;
-        const phone = formData.get("phone") as string;
-        const eventDate = formData.get("eventDate") as string;
-        const service = formData.get("service") as string;
-        const message = formData.get("message") as string;
+        const name = field(formData, "name");
+        const email = field(formData, "email");
+        const phone = field(formData, "phone");
+        const eventDate = field(formData, "eventDate");
+        const service = field(formData, "service");
+        const message = field(formData, "message");
 
         const formattedMessage = [
           `Phone: ${phone || "Not provided"}`,
@@ -61,16 +63,16 @@ const BookingForm = ({
           .join("\n");
 
         try {
-          const { error } = await supabase.functions.invoke("send-booking-inquiry", {
-            body: {
-              firstName: name.split(" ")[0] || name,
-              lastName: name.split(" ").slice(1).join(" ") || "",
-              email,
-              service: service || "booking",
-              message: formattedMessage,
-            },
+          await postInquiry("/api/booking-inquiry", {
+            name,
+            email,
+            phone,
+            eventDate,
+            service,
+            serviceType: serviceType || "",
+            message,
+            company: field(formData, "company"),
           });
-          if (error) throw error;
           setFailed(null);
           trackEvent("generate_lead", { form_name: "booking_inquiry", service: service || "unspecified" });
           toast({
@@ -185,6 +187,8 @@ const BookingForm = ({
           placeholder="Tell us about your event or preferences..."
         />
       </div>
+
+      <HoneypotField />
 
       {failed && <FormErrorFallback subject={failed.subject} body={failed.body} />}
 

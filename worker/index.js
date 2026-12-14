@@ -4,6 +4,8 @@
  *
  *   GET  /api/photo-availability  dates blocked on Tatiana's shared calendar
  *   POST /api/photo-inquiry       emails a photoshoot inquiry through Resend
+ *   POST /api/contact-inquiry     emails the /contact form through Resend
+ *   POST /api/booking-inquiry     emails the booking form (BookingForm) through Resend
  *
  * Settings (Cloudflare dashboard: Workers & Pages, vip-aspen, Settings,
  * Variables and Secrets, as secrets):
@@ -13,7 +15,8 @@
  *   INQUIRY_TO          optional, comma-separated; default info@vipaspen.com
  *
  * Without PHOTO_CALENDAR_ICS no dates are blocked; without RESEND_API_KEY the
- * inquiry endpoint answers 503 and the form offers WhatsApp with the details.
+ * inquiry endpoints answer 503 and each form shows its fallback (WhatsApp,
+ * phone or email with the details filled in).
  */
 
 const TZ = "America/Denver";
@@ -151,31 +154,148 @@ async function inquiry(request, env) {
     ["Phone", phone || "-"],
     ["Notes", notes || "-"],
   ];
-  const html = `<h2 style="font-family:Georgia,serif">New Aspen photoshoot inquiry</h2>
+  return sendInquiry(env, {
+    from: "VIP Aspen Photoshoots <noreply@vipaspen.com>",
+    subject: `Photoshoot inquiry: ${name}, ${date || "date flexible"}, ${PACKAGES[pkg].split(" -")[0]}`,
+    title: "New Aspen photoshoot inquiry",
+    rows,
+    footer: "Sent from vipaspen.com/aspen-photographer. Reply to this email to answer the client directly.",
+    replyTo: email,
+  });
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Parses a JSON request body; null when it is not a JSON object. */
+async function readBody(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Emails a table of [label, value] rows to the inquiry inbox through Resend. */
+async function sendInquiry(env, { from, subject, title, rows, footer, replyTo }) {
+  const html = `<h2 style="font-family:Georgia,serif">${esc(title)}</h2>
 <table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows
-    .map(([k, v]) => `<tr><td style="color:#777;vertical-align:top">${k}</td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="color:#777;vertical-align:top">${esc(k)}</td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table>
-<p style="font-family:Arial,sans-serif;font-size:12px;color:#999">Sent from vipaspen.com/aspen-photographer. Reply to this email to answer the client directly.</p>`;
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#999">${esc(footer)}</p>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const to = (env.INQUIRY_TO || "info@vipaspen.com").split(",").map((s) => s.trim()).filter(Boolean);
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: "VIP Aspen Photoshoots <noreply@vipaspen.com>",
-      to,
-      subject: `Photoshoot inquiry: ${name}, ${date || "date flexible"}, ${PACKAGES[pkg].split(" -")[0]}`,
-      html,
-      text,
-      ...(email ? { reply_to: email } : {}),
-    }),
+    body: JSON.stringify({ from, to, subject: subject.replace(/\s+/g, " "), html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
   if (!res.ok) {
     console.error("resend", res.status, await res.text());
     return json({ ok: false, error: "send-failed" }, 502);
   }
   return json({ ok: true });
+}
+
+/** A page path the form was sent from, for the email footer ("" if not a plain path). */
+const pagePath = (v) => {
+  const p = clean(v, 200);
+  return /^\/[A-Za-z0-9\-_/.]*$/.test(p) ? p : "";
+};
+const sentFrom = (page) =>
+  `Sent from vipaspen.com${page || ""}. Reply to this email to answer the client directly.`;
+
+// Labels for the select values the site's forms send (src/pages/ContactPage.tsx,
+// src/components/BookingForm.tsx). Unknown values are shown as sent.
+const CONTACT_SERVICES = {
+  membership: "VIP Membership",
+  "black-car": "Black Car Service",
+  "vip-access": "VIP Club Access",
+  protection: "Personal Protection",
+  other: "Other",
+};
+const BOOKING_SERVICES = {
+  "black-car-service": "Black Car Service",
+  "airport-transfer": "Airport / FBO Transfer",
+  "hourly-chauffeur": "Hourly Chauffeur",
+  "multi-day-chauffeur": "Multi-Day Chauffeur",
+  "private-ski-transfers": "Private Ski Transfer",
+  "special-event-transportation": "Event / Wedding Transportation",
+  "executive-protection": "Security / Executive Protection",
+  other: "Other",
+};
+const serviceLabel = (map, v) => map[v] || v || "Not specified";
+
+async function contactInquiry(request, env) {
+  const body = await readBody(request);
+  if (!body) return json({ ok: false, error: "bad-request" }, 400);
+  if (clean(body.company, 200)) return json({ ok: true }); // honeypot
+  const firstName = clean(body.firstName, 80);
+  const lastName = clean(body.lastName, 80);
+  const name = [firstName, lastName].filter(Boolean).join(" ");
+  const email = clean(body.email, 200);
+  const service = clean(body.service, 60);
+  const message = clean(body.message, 5000);
+  const page = pagePath(body.page);
+  if (!name || !email) return json({ ok: false, error: "missing-fields" }, 400);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: "bad-email" }, 400);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: "not-configured" }, 503);
+
+  const label = serviceLabel(CONTACT_SERVICES, service);
+  return sendInquiry(env, {
+    from: "VIP Aspen Website <noreply@vipaspen.com>",
+    subject: `Contact inquiry: ${name}${service ? `, ${label}` : ""}`,
+    title: "New contact inquiry",
+    rows: [
+      ["Name", name],
+      ["Email", email],
+      ["Interested in", label],
+      ["Message", message || "-"],
+    ],
+    footer: sentFrom(page || "/contact"),
+    replyTo: email,
+  });
+}
+
+async function bookingInquiry(request, env) {
+  const body = await readBody(request);
+  if (!body) return json({ ok: false, error: "bad-request" }, 400);
+  if (clean(body.company, 200)) return json({ ok: true }); // honeypot
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 200);
+  const phone = clean(body.phone, 40);
+  const eventDate = clean(body.eventDate, 10);
+  const service = clean(body.service, 60);
+  const serviceType = clean(body.serviceType, 80);
+  const message = clean(body.message, 5000);
+  const page = pagePath(body.page);
+  if (!name || !email) return json({ ok: false, error: "missing-fields" }, 400);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: "bad-email" }, 400);
+  if (eventDate && !/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) return json({ ok: false, error: "bad-date" }, 400);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: "not-configured" }, 503);
+
+  const label = serviceLabel(BOOKING_SERVICES, service);
+  const when = eventDate
+    ? new Date(`${eventDate}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+    : "Not specified";
+  const rows = [
+    ["Service", label],
+    ["Event date", when],
+    ["Name", name],
+    ["Email", email],
+    ["Phone", phone || "-"],
+    ["Message", message || "-"],
+  ];
+  if (serviceType && serviceType !== service) rows.push(["Page topic", serviceType]);
+  return sendInquiry(env, {
+    from: "VIP Aspen Bookings <noreply@vipaspen.com>",
+    subject: `Booking request: ${name}, ${label}${eventDate ? `, ${eventDate}` : ""}`,
+    title: "New booking request",
+    rows,
+    footer: sentFrom(page),
+    replyTo: email,
+  });
 }
 
 export default {
@@ -185,6 +305,10 @@ export default {
     if (pathname === "/api/photo-inquiry") {
       if (request.method !== "POST") return json({ ok: false }, 405, { allow: "POST" });
       return inquiry(request, env);
+    }
+    if (pathname === "/api/contact-inquiry" || pathname === "/api/booking-inquiry") {
+      if (request.method !== "POST") return json({ ok: false }, 405, { allow: "POST" });
+      return pathname === "/api/contact-inquiry" ? contactInquiry(request, env) : bookingInquiry(request, env);
     }
     if (pathname.startsWith("/api/")) return json({ ok: false, error: "not-found" }, 404);
     return env.ASSETS.fetch(request);

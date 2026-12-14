@@ -7,6 +7,8 @@ import SEOHead from "@/components/SEOHead";
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/layout/PageHero";
 import FormErrorFallback from "@/components/FormErrorFallback";
+import HoneypotField from "@/components/HoneypotField";
+import { field, postInquiry } from "@/lib/inquiry";
 import { trackEvent } from "@/lib/analytics";
 import { CORSA, WHATSAPP_URL } from "@/data/site";
 import { COMPANY } from "@/data/constants";
@@ -141,16 +143,14 @@ const ContactPage = () => {
                 const formData = new FormData(e.currentTarget);
                 const service = String(formData.get("service") || "");
                 try {
-                  const { error } = await supabase.functions.invoke("send-contact-inquiry", {
-                    body: {
-                      firstName: formData.get("firstName"),
-                      lastName: formData.get("lastName"),
-                      email: formData.get("email"),
-                      service,
-                      message: formData.get("message"),
-                    },
+                  await postInquiry("/api/contact-inquiry", {
+                    firstName: field(formData, "firstName"),
+                    lastName: field(formData, "lastName"),
+                    email: field(formData, "email"),
+                    service,
+                    message: field(formData, "message"),
+                    company: field(formData, "company"),
                   });
-                  if (error) throw error;
                   setFailed(null);
                   trackEvent("generate_lead", { form_name: "contact", service: service || "unspecified" });
                   toast({ title: "Inquiry sent", description: "We'll be in touch shortly." });
@@ -207,6 +207,8 @@ const ContactPage = () => {
                 <label htmlFor="message" className="block text-foreground/80 text-sm mb-2">Message</label>
                 <textarea id="message" name="message" rows={4} className={`${fieldClass} resize-none`} placeholder="Tell us about your needs..." />
               </div>
+
+              <HoneypotField />
 
               {failed && <FormErrorFallback subject={failed.subject} body={failed.body} />}
 
